@@ -102,7 +102,7 @@ if LIB is None:
 
 libmpi = ctypes.CDLL(LIB)
 
-send_recv_args: list["type[ctypes._SimpleCData[Any]]"] = [
+send_recv_args: list[type[ctypes.c_int] | type[ctypes.c_void_p]] = [
     ctypes.c_void_p,
     ctypes.c_int,
     _MpiDatatype,
@@ -111,6 +111,6 @@ send_recv_args: list["type[ctypes._SimpleCData[Any]]"] = [
     _MpiComm,
 ]
 
-send_recv_async_args: list["type[ctypes._SimpleCData[Any]]"] = send_recv_args + [
+send_recv_async_args: list[type[ctypes.c_int] | type[ctypes.c_void_p]] = send_recv_args + [
     _MpiRequestPtr
 ]
