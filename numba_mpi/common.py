@@ -111,6 +111,6 @@ send_recv_args: list[type[ctypes.c_int] | type[ctypes.c_void_p]] = [
     _MpiComm,
 ]
 
-send_recv_async_args: list[type[ctypes.c_int] | type[ctypes.c_void_p]] = send_recv_args + [
-    _MpiRequestPtr
-]
+send_recv_async_args: list[type[ctypes.c_int] | type[ctypes.c_void_p]] = (
+    send_recv_args + [_MpiRequestPtr]
+)
